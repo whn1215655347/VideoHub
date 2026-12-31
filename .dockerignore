@@ -1,0 +1,7 @@
+data/
+media/
+storage/
+target/
+.git/
+.temp/
+*.md

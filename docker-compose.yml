@@ -1,0 +1,18 @@
+services:
+  videohub:
+    build: .
+    image: videohub:local
+    container_name: videohub
+    restart: unless-stopped
+    environment:
+      # 管理员登录密码（务必在 .env 或部署环境中改为强密码）
+      VIDEOHUB_ADMIN_PASS: "${VIDEOHUB_ADMIN_PASS:-change-me-before-use}"
+      TZ: Asia/Shanghai
+    ports:
+      - "8180:8180"   # HTTP
+      - "8443:8443"   # HTTPS（自签证书自动生成在 /data/tls）
+    volumes:
+      - ./data:/data      # SQLite、缩略图、海报、品牌、备份、回收站
+      - ./media:/media    # 视频库
+    # 如需追加参数（如 --no-auto-disk 关闭硬盘自动识别），取消下面注释：
+    # command: ["--media", "/media", "--listen", "0.0.0.0:8180", "--data", "/data", "--https-port", "8443", "--no-auto-disk"]

@@ -1,0 +1,17 @@
+[Unit]
+Description=VideoHub - LAN video library and web player (Rust)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/videohub
+# 管理密码从 0600 环境文件读取（VIDEOHUB_ADMIN_PASS=...），不放在命令行，避免 ps/cmdline 泄露
+EnvironmentFile=/etc/videohub.env
+ExecStart=/opt/videohub/videohub --media /opt/videohub/media --listen 0.0.0.0:8180 --data /opt/videohub/data --ffmpeg /usr/local/bin/ffmpeg --name "VideoHub" --https-port 8443 --allow-loop-disks
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+# 构建产物
+target/
+
+# 运行数据与媒体库（由 --data / --media 指定，不提交）
+data/
+media/
+storage/
+*.db
+*.db-wal
+*.db-shm
+.env
+*.log
+
+# 本地临时目录与系统杂物
+.temp/
+.DS_Store
+Thumbs.db
